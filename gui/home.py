@@ -1,4 +1,5 @@
 """
+7.12.2026
 Ana sayfa. Solda otelin adı, kısa tanıtımı, fotoğraf ve yorum slaytları; sağda iki büyük
 seçim alanı: müşteri paneli ve yönetici girişi. Müşteri panelinden yönetici paneline doğrudan geçiş yoktur.
 """
