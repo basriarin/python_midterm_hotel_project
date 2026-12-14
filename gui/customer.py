@@ -1,4 +1,5 @@
 """
+7.12.2026
 Müşteri paneli. Başlığın ortasında dijital saat (gui/saat.py). Üç sekme: Odalarımız (oda tipi kartları, gui/room_types.py),
 Oda Ara & Rezervasyon (filtreli arama + fiş + onay) ve Rezervasyon Sorgula (detay + iptal). Her sekme ayrı bir sınıftır; CustomerPage onları
 üst üste koyar ve sekme çubuğuyla değiştirir.
@@ -218,7 +219,7 @@ class SearchTab(BasePage):
 # ================================================================ 3. sekme
 
 class QueryTab(BasePage):
-    """Rezervasyon numarasıyla sorgulama ve iptal. İçerik sayfanın ortasında sabit bir sütunda."""
+    """Rezervasyon numarasıyla sorgulama ve iptal. İçerik sayfanın ortasında sabit bir sütunda bulunur."""
 
     SUTUN_GENISLIGI = 600
 
