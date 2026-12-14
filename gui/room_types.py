@@ -1,4 +1,5 @@
 """
+7.12.2026
 Müşteri panelinin 'Odalarımız' sekmesi: her oda tipi için bir kart.
 Karta tıklanınca resmi büyüyerek açılır. Açılan kartta tarih ve kişi seçilir,
 o tipteki müsait odalardan biri seçilir ve rezervasyon aynı ekranda tamamlanır.
