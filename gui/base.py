@@ -1,4 +1,5 @@
 """
+7.12.2026
 BasePage: bütün sayfaların ve yönetici bölümlerinin atası.
 Ortak işler burada: servis erişimi, hata/bilgi mesajları, başlık ve bağlantı oluşturma.
 Sayfalar "girdiyi al → servisi çağır → sonucu göster" kalıbını run_islem() ile uygular.
@@ -85,7 +86,7 @@ class BasePage(tk.Frame):
         return link
 
     def build_baslik(self, parent, metin: str, aciklama: str = "") -> tk.Frame:
-        """Bölüm başlığı (serif) ve altında soluk açıklama satırı."""
+        """Bölüm başlığı ve altındaki açıklama satırı."""
         kutu = tk.Frame(parent, bg=parent["bg"])
         tk.Label(kutu, text=metin, font=FONT["baslik"], fg=RENK["yazi"],
                  bg=parent["bg"]).pack(anchor="w")
