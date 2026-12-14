@@ -1,4 +1,5 @@
 """
+7.12.2026
 Rezervasyon akışı: misafir bilgileri, ücret fişi, onay butonu ve başarı penceresi.
 'Oda Ara' sekmesi ile açılan oda tipi kartı aynı akışı kullanır; kod iki kez yazılmaz.
 Akış hiçbir hesap yapmaz, her şeyi servise sorar.
@@ -48,12 +49,12 @@ class RezervasyonAkisi:
         return True
 
     def clear_secim(self):
-        """Seçimi kaldırır ve fişi boşaltır (yeni arama yapılınca)."""
+        """Yeni arama yapılınca seçimi kaldırır ve fişi boşaltır."""
         self.secim = None
         self.fis.clear()
 
     def reset(self):
-        """Misafir alanlarını ve fişi boşaltır (panelden çıkılınca)."""
+        """Panelden çıkılınca misafir alanlarını ve fişi boşaltır."""
         for alan in (self.ad, self.soyad, self.telefon):
             alan.clear()
         self.clear_secim()
