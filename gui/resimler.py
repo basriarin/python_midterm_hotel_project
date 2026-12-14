@@ -1,4 +1,5 @@
 """
+7.12.2026
 Oda ve otel resimlerini yükler ve istenen boyuta getirir (Pillow kütüphanesiyle).
 Resim, alanı tamamen dolduracak şekilde ortadan kırpılır; bu yüzden her en/boy oranı olur.
 Dosya yoksa ya da açılamıyorsa program çökmez, yerine düz renkli yedek bir görsel çizilir.
