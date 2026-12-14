@@ -1,4 +1,5 @@
 """
+7.12.2026
 Ana sayfadaki iki slayt: otel fotoğrafları (yumuşak geçişle değişir) ve misafir yorumları
 (sağdan sola kayar). Zamanlama Tkinter'in after() metoduyla yapılır; sayfa gizlenince
 durdurulur, gösterilince yeniden başlar. Bu dosyada iş kuralı yoktur, sadece gösterim vardır.
