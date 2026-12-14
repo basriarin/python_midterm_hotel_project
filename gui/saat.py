@@ -1,4 +1,5 @@
 """
+7.12.2026
 Müşteri panelinin başlığındaki dijital saat. Büyük saat:dakika, yanında mercan renkli
 küçük saniye, altında gün ve tarih. Her saniye after() ile yenilenir; panel gizlenince durur.
 Bu dosyada iş kuralı yoktur, sadece gösterim vardır.
