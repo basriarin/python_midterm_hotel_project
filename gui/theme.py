@@ -1,5 +1,6 @@
 """
-Görsel kimlik ("Akdeniz"): renk paleti, font seçimi ve ttk stilleri.
+7.12.2026
+Görsel kimlik: renk paleti, font seçimi ve ttk stilleri.
 Müşteri tarafı açık zemin + mercan vurgu, yönetici tarafı koyu petrol menü + kum zemin.
 apply_theme(root) Tk penceresi oluşturulduktan sonra bir kez çağrılır.
 """
