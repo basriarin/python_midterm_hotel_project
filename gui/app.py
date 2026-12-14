@@ -1,4 +1,5 @@
 """
+7.12.2026
 OtelApp: uygulamanın tek Tk penceresi. Sayfalar bir kez oluşturulur ve üst üste durur;
 show_page() istenen sayfayı tkraise() ile en üste çıkarır. Yönetici oturumu burada tutulur.
 """
