@@ -1,4 +1,5 @@
 """
+7.12.2026
 Tekrar kullanılan arayüz parçaları. Bütün tablolar, kartlar, form alanları ve menüler
 buradaki sınıflardan üretilir; böylece her ekran aynı görünür ve kod tekrar edilmez.
 Bu dosyada iş kuralı yoktur, sadece gösterim vardır.
