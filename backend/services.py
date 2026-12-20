@@ -313,6 +313,21 @@ class OtelYonetimi:
             raise BulunamadiHatasi(metin + " numaralı rezervasyon bulunamadı.")
         return self.rezervasyonlar[metin]
 
+    def get_telefon_rezervasyonlari(self, telefon: str) -> list:
+        """
+        Verilen telefon numarasına ait rezervasyonları döndürür (en yeni numara en üstte).
+        Telefon doğrulanır ('0532 123 45 67' ve '05321234567' aynı kayıtları bulur);
+        eşleşen kayıt yoksa BulunamadiHatasi fırlatır.
+        """
+        temiz = utils.validate_telefon(telefon)
+        sonuc = []
+        for rez in self.get_rezervasyon_listesi():
+            if rez.musteri.telefon == temiz:
+                sonuc.append(rez)
+        if len(sonuc) == 0:
+            raise BulunamadiHatasi(temiz + " telefon numarasına ait rezervasyon bulunamadı.")
+        return sonuc
+
     def check_iptal_edilebilir(self, rez: Rezervasyon) -> bool:
         """Aktif ve konaklaması bitmemiş (çıkış > bugün) rezervasyon iptal edilebilir."""
         return rez.is_aktif() and rez.cikis > utils.get_bugun()

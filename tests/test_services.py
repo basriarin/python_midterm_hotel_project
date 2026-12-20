@@ -178,6 +178,22 @@ class IptalTesti(TemelTest):
         with self.assertRaises(BulunamadiHatasi):
             self.otel.get_rezervasyon("X1001")
 
+    def test_telefonla_sorgulama(self):
+        ilk = self.rezerve_et()
+        ikinci = self.rezerve_et(giris=gun(12, 1), cikis=gun(12, 4))
+        # Boşluklu ve bitişik yazım aynı telefonun tüm rezervasyonlarını (en yeni üstte) getirir
+        for yazim in ["05324417820", "0532 441 78 20", " 0532 441 7820 "]:
+            bulunan = self.otel.get_telefon_rezervasyonlari(yazim)
+            self.assertEqual(bulunan, [ikinci, ilk])
+
+    def test_telefonla_sorgulama_hatalar(self):
+        self.rezerve_et()
+        with self.assertRaises(BulunamadiHatasi):
+            self.otel.get_telefon_rezervasyonlari("05329999999")
+        for gecersiz in ["", "12345", "R-1001", "03121234567"]:
+            with self.assertRaises(DogrulamaHatasi):
+                self.otel.get_telefon_rezervasyonlari(gecersiz)
+
 
 class GuncellemeTesti(TemelTest):
 
