@@ -297,18 +297,19 @@ class OtelYonetimi:
 
     def get_rezervasyon(self, rez_no: str) -> Rezervasyon:
         """
-        Numarası verilen rezervasyonu döndürür. Müşteri numarayı farklı yazabilir:
-        'R-1037', 'R1037', 'r-1037', 'R 1037' ve '1037' aynı rezervasyonu bulur.
+        Numarası verilen rezervasyonu döndürür. Numara farklı biçimlerde yazılabilir:
+        'KO-1037', 'KO1037', 'ko-1037', 'KO 1037' ve '1037' aynı rezervasyonu bulur.
         """
         metin = str(rez_no).strip().upper()
         if metin == "":
             raise DogrulamaHatasi("Rezervasyon numarası boş bırakılamaz.")
-        # Boşluk ve tireyi at, baştaki R harfini ayır: geriye sadece sayı kalmalı
+        # Boşluk ve tireyi at, baştaki ön eki (KO) ayır: geriye sadece sayı kalmalı
+        on_ek = config.REZ_ON_EK.replace("-", "").replace(" ", "").upper()
         sayi_kismi = metin.replace(" ", "").replace("-", "")
-        if sayi_kismi.startswith("R"):
-            sayi_kismi = sayi_kismi[1:]
+        if sayi_kismi.startswith(on_ek):
+            sayi_kismi = sayi_kismi[len(on_ek):]
         if sayi_kismi.isdigit():
-            metin = config.REZ_ON_EK + sayi_kismi      # standart biçim: R-1037
+            metin = config.REZ_ON_EK + sayi_kismi      # standart biçim: KO-1037
         if metin not in self.rezervasyonlar:
             raise BulunamadiHatasi(metin + " numaralı rezervasyon bulunamadı.")
         return self.rezervasyonlar[metin]
